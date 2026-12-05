@@ -693,15 +693,21 @@
       .spmb-filter-wrap label{font-size:12.5px;font-weight:600;color:var(--ink-2)}
       .spmb-filter-wrap .select{min-height:40px;font-size:13px}
       .spmb-head-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+      .spmb-head-actions .export-format-select{width:88px;min-height:40px;font-size:12.5px}
 
       /* ============ SPMB: daftar periode & tambah periode ============ */
       .spmb-periods-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:22px 0 12px}
       .spmb-periods-head h3{margin:0;font-size:15.5px;font-weight:700;letter-spacing:-.01em}
       .spmb-periods-head p{margin:4px 0 0;font-size:12.5px;color:var(--muted)}
       .spmb-period-list{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-      .period-card{background:#fff;border:1.5px solid transparent;border-radius:18px;box-shadow:var(--shadow);padding:17px 19px;display:flex;flex-direction:column;gap:9px}
+      .period-card{background:#fff;border:1.5px solid transparent;border-radius:18px;box-shadow:var(--shadow);padding:0;display:flex;overflow:visible}
       .period-card.active{border-color:#c4b5fd}
-      .period-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+      .period-batik{flex:0 0 10%;min-width:34px;border-radius:16px 0 0 16px;background-size:54px 54px;background-position:center top}
+      .period-card-content{flex:1;min-width:0;padding:17px 19px;display:flex;flex-direction:column;gap:9px}
+      .period-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
+      .period-card-title{min-width:0;flex:1 1 150px}
+      .period-card-tools{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+      .period-delete-btn{width:30px;height:30px;min-height:30px}
       .period-card-top b{font-size:14px;font-weight:700;line-height:1.4}
       .period-active-tag{display:inline-block;background:var(--purple-soft);color:var(--purple-deep);font-size:10.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:3px 10px;margin-left:7px;vertical-align:2px;white-space:nowrap}
       .period-status{font-size:11px;font-weight:800;letter-spacing:.03em;border-radius:999px;padding:4px 11px;white-space:nowrap;flex:0 0 auto}
@@ -712,6 +718,9 @@
       .period-stats{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
       .period-stats b{color:var(--ink);font-size:13.5px;font-weight:800}
       .period-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:11px;border-top:1px solid var(--line)}
+      .period-archive-info{position:relative;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;min-height:22px;padding:0;border:1px solid #c4b5fd;border-radius:50%;background:var(--purple-soft);color:var(--purple-deep);font-size:13px;font-weight:800;line-height:1;flex:0 0 22px}
+      .period-archive-tooltip{position:absolute;left:0;bottom:calc(100% + 8px);z-index:20;width:220px;padding:9px 11px;border-radius:9px;background:#272336;color:#fff;font-size:12px;font-weight:500;line-height:1.45;text-align:left;box-shadow:0 5px 16px rgba(23,23,40,.18);opacity:0;visibility:hidden;transition:opacity .15s ease,visibility .15s ease;pointer-events:none}
+      .period-archive-info:hover .period-archive-tooltip,.period-archive-info:focus-visible .period-archive-tooltip{opacity:1;visibility:visible}
       .period-toggle{display:flex;align-items:center;gap:9px;margin-left:auto}
       .period-toggle-label{font-size:12px;font-weight:600;color:var(--ink-2);white-space:nowrap}
       .period-toggle .switch[aria-checked="true"]{background:#22c55e}
@@ -739,7 +748,15 @@
       .modal-card .field select{width:100%;border:1px solid var(--line);border-radius:11px;padding:11px 14px;font:inherit;font-size:13.5px;color:var(--ink);background:#fff;outline:none;min-height:44px}
       .modal-card .field select:focus{border-color:#c4b5fd;box-shadow:0 0 0 3px var(--purple-soft)}
       .modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:20px}
+      .spmb-delete-modal{max-width:480px}
+      .spmb-delete-warning{display:flex;align-items:flex-start;gap:11px;padding:14px 15px;border:1px solid #f0c6ca;border-radius:13px;background:#fff3f3;color:#8f2632;font-size:13px;line-height:1.55}
+      .spmb-delete-warning svg{flex:0 0 auto;margin-top:1px}
+      .spmb-delete-warning p{margin:0}
+      .spmb-delete-actions{justify-content:space-between}
+      .spmb-delete-export{display:flex;align-items:center;gap:8px}
+      .spmb-delete-export .select{width:94px;min-height:44px;font-size:13px}
       @media (max-width:480px){.modal-card{padding:20px 18px}}
+      @media (max-width:480px){.spmb-delete-actions{flex-direction:column}.spmb-delete-actions .btn,.spmb-delete-export{width:100%}.spmb-delete-export .select{flex:0 0 94px}.spmb-delete-export .btn{flex:1}}
 
       /* ============ BIDANG PRESTASI: peta dinamis & interaktif ============ */
       .map-path{stroke-dasharray:4 6;animation:dashFlow 24s linear infinite}

@@ -451,7 +451,12 @@ export default function Home() {
           </div>
           <div className="spmb-head-actions">
             <button className="btn purple" type="button" id="spmbPeriodsPageBtn">Daftar Periode</button>
-            <button className="btn light" type="button" id="exportPpdbBtn">Unduh data CSV</button>
+            <select className="select export-format-select" id="ppdbExportFormat" aria-label="Format unduh data pendaftar" defaultValue="csv">
+              <option value="csv">CSV</option>
+              <option value="xlsx">XLSX</option>
+              <option value="pdf">PDF</option>
+            </select>
+            <button className="btn light" type="button" id="exportPpdbBtn">Unduh data</button>
           </div>
         </div>
         <div className="table-card">
@@ -1787,6 +1792,39 @@ export default function Home() {
           <button className="btn" type="submit">Buat Periode</button>
         </div>
       </form>
+    </div>
+  </div>
+  <div className="modal-overlay" id="spmbDeletePeriodModal" hidden>
+    <div className="modal-card spmb-delete-modal" role="dialog" aria-modal="true" aria-labelledby="spmbDeletePeriodTitle" aria-describedby="spmbDeletePeriodWarning">
+      <div className="modal-head">
+        <div>
+          <h3 id="spmbDeletePeriodTitle">Hapus periode?</h3>
+          <p>Periode <b id="spmbDeletePeriodName" /> akan dihapus.</p>
+        </div>
+        <button className="icon-btn" type="button" id="spmbDeletePeriodClose" title="Tutup" aria-label="Batal menghapus periode">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div className="spmb-delete-warning" role="alert">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M10.3 3.9 1.8 18.1A2 2 0 0 0 3.5 21h17a2 2 0 0 0 1.7-2.9L13.7 3.9a2 2 0 0 0-3.4 0Z" />
+          <path d="M12 9v4m0 4h.01" />
+        </svg>
+        <p id="spmbDeletePeriodWarning" />
+      </div>
+      <div className="modal-actions spmb-delete-actions">
+        <div className="spmb-delete-export">
+          <select className="select" id="spmbDeleteExportFormat" aria-label="Format data pendaftar" defaultValue="csv">
+            <option value="csv">CSV</option>
+            <option value="xlsx">XLSX</option>
+            <option value="pdf">PDF</option>
+          </select>
+          <button className="btn light" type="button" id="spmbDeletePeriodDownloadBtn">Unduh Data</button>
+        </div>
+        <button className="btn danger" type="button" id="spmbDeletePeriodConfirmBtn">Lanjut Hapus</button>
+      </div>
     </div>
   </div>
   <div className="toast" id="toast" role="status" aria-live="polite" />
